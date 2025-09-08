@@ -53,7 +53,7 @@ export function Grid() {
       minWidth: 200,
     },
   ];
-  for (let i = 0; i < 10; i++) {
+  for (let i = 0; i < 100; i++) {
     const colDef: ColDef<any> = {
       field: `colorData_${i + 1}`,
       editable: false,
@@ -75,6 +75,7 @@ export function Grid() {
   }
 
   const colDefs: any[] = [
+    // ...existing code...
     { field: "id", rowDrag: true },
     {
       field: "image",
@@ -119,33 +120,136 @@ export function Grid() {
     { field: "division", filter: "agTextColumnFilter", sortable: true },
     { field: "collections", filter: "agTextColumnFilter", sortable: true },
     {
-      headerName: "Colors",
+      headerName: "Color Group A",
       marryChildren: false,
+      minWidth: 500,
       children: [
-        // This column will show when the top-level group is collapsed
         {
-          headerName: "Color Type (2)",
+          headerName: "collapsed view of Color Group A",
           columnGroupShow: "closed",
-          minWidth: 200,
+          minWidth: 500,
           children: [
             {
               headerName: "colorways (10)",
+              minWidth: 500,
             },
           ],
         },
         {
-          headerName: "Odd Colors",
-          marryChildren: false,
-          openByDefault: false,
+          headerName: "Odd Colors A",
+          children: [
+            {
+              headerName: "colorways (5)",
+              columnGroupShow: "closed",
+              minWidth: 200,
+            },
+            ...oddColorColumns.slice(0, 5),
+          ],
           columnGroupShow: "open",
-          children: oddColorColumns,
+          minWidth: 500,
         },
         {
-          headerName: "Even Colors",
-          openByDefault: false,
-          marryChildren: false,
+          headerName: "Even Colors A",
+          children: [
+            {
+              headerName: "colorways (5)",
+              columnGroupShow: "closed",
+              minWidth: 200,
+            },
+            ...evenColorColumns.slice(0, 5),
+          ],
           columnGroupShow: "open",
-          children: evenColorColumns,
+          minWidth: 500,
+        },
+      ],
+    },
+    {
+      headerName: "Color Group B",
+      marryChildren: false,
+      minWidth: 500,
+      children: [
+        {
+          headerName: "collapsed view of Color Group B",
+          columnGroupShow: "closed",
+          minWidth: 500,
+          children: [
+            {
+              headerName: "colorways (10)",
+              minWidth: 500,
+            },
+          ],
+        },
+        {
+          headerName: "Odd Colors B",
+          children: [
+            {
+              headerName: "colorways (5)",
+              columnGroupShow: "closed",
+              minWidth: 200,
+            },
+            ...oddColorColumns.slice(5, 10),
+          ],
+          columnGroupShow: "open",
+          openByDefault: false,
+          minWidth: 500,
+        },
+        {
+          headerName: "Even Colors B",
+          children: [
+            {
+              headerName: "colorways (5)",
+              columnGroupShow: "closed",
+              minWidth: 200,
+            },
+            ...evenColorColumns.slice(5, 10),
+          ],
+          columnGroupShow: "open",
+          openByDefault: false,
+          minWidth: 500,
+        },
+      ],
+    },
+    {
+      headerName: "Color Group C",
+      marryChildren: false,
+      minWidth: 500,
+      children: [
+        {
+          headerName: "collapsed view of Color Group C",
+          columnGroupShow: "closed",
+          minWidth: 500,
+          children: [
+            {
+              headerName: "colorways (10)",
+              minWidth: 500,
+            },
+          ],
+        },
+        {
+          headerName: "Odd Colors C",
+          children: [
+            {
+              headerName: "colorways (5)",
+              columnGroupShow: "closed",
+              minWidth: 200,
+            },
+            ...oddColorColumns.slice(10, 15),
+          ],
+          columnGroupShow: "open",
+          minWidth: 500,
+        },
+        {
+          headerName: "Even Colors C",
+          children: [
+            {
+              headerName: "colorways (5)",
+              columnGroupShow: "closed",
+              minWidth: 200,
+            },
+            ...evenColorColumns.slice(10, 15),
+          ],
+          columnGroupShow: "open",
+          minWidth: 500,
         },
       ],
     },

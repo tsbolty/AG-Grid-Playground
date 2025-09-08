@@ -256,7 +256,7 @@ export const generateFlatData = (rowCount: number): any[] => {
         dropdownOptions[Math.floor(Math.random() * dropdownOptions.length)],
     };
     // Assign a random color to every color cell in this row
-    for (let j = 0; j < 10; j++) {
+    for (let j = 0; j < 100; j++) {
       row[`colorData_${j + 1}`] =
         colorOptions[Math.floor(Math.random() * colorOptions.length)];
     }
